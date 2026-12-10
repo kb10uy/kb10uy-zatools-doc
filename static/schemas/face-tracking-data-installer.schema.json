@@ -25,6 +25,25 @@
                 }
             }
         },
+        "LipSync": {
+            "enum": [
+                "Default",
+                "JawFlapBone",
+                "JawFlapBlendShape",
+                "VisemeBlendShape",
+                "VisemeParameterOnly",
+                "VisemeBlendShapeFaceTracking"
+            ],
+            "description": "Lip Sync mode. Viseme mappings and VisemeDampen need VisemeBlendShapeFaceTracking. Omit to leave the Avatar Descriptor value as is. Definitions on one avatar must not disagree."
+        },
+        "EyeGazeMode": {
+            "enum": ["BoneRotation", "FaceTracking", "Both"],
+            "description": "Eye Gaze Mode of Eye Look. EyeLook mappings need FaceTracking or Both. Omit to leave the Avatar Descriptor value as is. Definitions on one avatar must not disagree."
+        },
+        "EyelidType": {
+            "enum": ["None", "Bones", "Blendshapes", "FaceTracking"],
+            "description": "Eyelid Type of Eye Look. EyeClosed mappings need None or FaceTracking. Omit to leave the Avatar Descriptor value as is. Definitions on one avatar must not disagree."
+        },
         "BlendShapeSets": {
             "type": "array",
             "maxItems": 128,

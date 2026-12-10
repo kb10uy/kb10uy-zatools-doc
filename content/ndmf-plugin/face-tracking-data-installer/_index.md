@@ -38,6 +38,9 @@ VRCSDK 3.10.6 以降 VRCAvatarDescriptor で設定できるようになった Fa
   "Version": 1,
   "UseAllTrackingKeys": true,
   "VisemeDampen": { "Mode": "DampenTracking", "Amount": 0.5 },
+  "LipSync": "VisemeBlendShapeFaceTracking",
+  "EyeGazeMode": "Both",
+  "EyelidType": "FaceTracking",
   "BlendShapeSets": [
     {
       "Name": "Eyes",
@@ -107,5 +110,15 @@ VRCSDK 3.10.6 以降 VRCAvatarDescriptor で設定できるようになった Fa
   ]
 }
 ```
+
+`UseAllTrackingKeys`, `VisemeDampen`, `LipSync`, `EyeGazeMode`, `EyelidType` は Avatar Descriptor の同名の設定を上書きします。
+いずれも省略可能で、省略した場合は Avatar Descriptor の値がそのまま使われます。
+アバター内の複数の定義で値が食い違っている場合はビルドエラーになります。
+
+- **LipSync**: LipSync の Mode。Viseme の割り当てや `VisemeDampen` を機能させるには `VisemeBlendShapeFaceTracking` である必要があります。
+- **EyeGazeMode**: Eye Look の Eye Gaze Mode (`BoneRotation` / `FaceTracking` / `Both`)。`EyeLook*` の割り当てを機能させるには `FaceTracking` か `Both` である必要があります。
+- **EyelidType**: Eye Look の Eyelid Type (`None` / `Bones` / `Blendshapes` / `FaceTracking`)。`EyeClosed*` の割り当てを機能させるには `None` か `FaceTracking` である必要があります。
+
+`EyeGazeMode` と `EyelidType` は Eye Look の有効・無効を変更しません。
 
 [^1]: LLM に投げたらやってくれるでしょう 多分
